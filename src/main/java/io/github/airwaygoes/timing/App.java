@@ -17,8 +17,9 @@ public class App {
      *
      * @param args command line arguments.
      */
+    @SuppressWarnings("java:S1135")
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        // TODO document why this method is empty
     }
 
     /**
