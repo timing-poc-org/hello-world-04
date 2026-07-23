@@ -19,7 +19,7 @@ public class App {
      */
     @SuppressWarnings("java:S1135")
     public static void main(String[] args) {
-        // TODO document why this method is empty
+        // TODO: document why this method is empty
     }
 
     /**
