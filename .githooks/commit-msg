@@ -14,8 +14,10 @@ case "$subject_line" in "Merge "*)
   ;;
 esac
 
-#subject_length=$(printf '%s' "$subject_line" | LC_ALL=C.utf8 wc -m)
-subject_length=${#subject_line}
+# Counts actual characters (not bytes) via wc -m under an explicit UTF-8 locale — this way, multi-byte characters like
+# accents or emoji aren't miscounted as taking up multiple characters.
+subject_length=$(printf '%s' "$subject_line" | LC_ALL=C.utf8 wc -m)
+#subject_length=${#subject_line}
 
 if [ "$subject_length" -gt 70 ]; then
   echo "🔴 Commit rejected: subject line is $subject_length characters (limit: 70, excess: $((subject_length - 70)))"
