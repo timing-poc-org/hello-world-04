@@ -14,6 +14,7 @@ case "$subject_line" in "Merge "*)
   ;;
 esac
 
+#subject_length=$(printf '%s' "$subject_line" | LC_ALL=C.utf8 wc -m)
 subject_length=${#subject_line}
 
 if [ "$subject_length" -gt 70 ]; then
@@ -21,7 +22,7 @@ if [ "$subject_length" -gt 70 ]; then
   exit 1
 fi
 
-pattern="^(feat|fix|chore|docs|test|refactor|perf|ci|build|revert)(\([a-z0-9_-]+\))?: [^ ].*"
+pattern="^(build|chore|ci|docs|feat|fix|perf|refactor|revert|test)(\([a-z0-9_-]+\))?: [^ ].*"
 
 if ! echo "$subject_line" | grep -qE "$pattern"; then
   echo "🔴 Commit rejected: subject line must follow Conventional Commits format"
