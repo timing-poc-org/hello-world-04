@@ -9,6 +9,7 @@
   <version>0.1.0</version>
 
   <name>hello-world-04</name>
+         <description>Something</description>
   <url>https://github.com/timing-poc-org/hello-world-04</url>
 
   <licenses>
