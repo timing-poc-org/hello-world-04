@@ -1,4 +1,4 @@
-package io.github.airwaygoes.timing;
+package io.github.airwaygoes;
 
 /**
  * Main class.

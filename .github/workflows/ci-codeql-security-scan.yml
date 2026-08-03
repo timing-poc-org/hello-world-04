@@ -8,7 +8,7 @@
 # rule for main, preventing PR merges until the CodeQL scan completes.
 # This enforces security scanning on every PR, once real Java source code exists for CodeQL to analyze.
 
-# Workflow name — user defined - can be any descriptive name.
+# Workflow name — user defined — can be any descriptive name
 name: CodeQL
 
 # Runs on every push to main and PRs targeting main (same as ci-build-and-test.yml), plus a weekly schedule
@@ -23,12 +23,12 @@ on:
     types: [ opened, synchronize, reopened ]
   schedule:
 
-    # Every Monday at 6:00 AM UTC - catches newly disclosed CVEs.
+    # Every Monday at 6:00 AM UTC — catches newly disclosed CVEs.
     - cron: '0 6 * * 1'
 
 jobs:
 
-  # Job ID - user defined — can be any descriptive name.
+  # Job ID — user defined — can be any descriptive name
   codeql-security-scan:
     name: CodeQL Security Scan
     runs-on: ubuntu-latest
@@ -47,13 +47,13 @@ jobs:
 
     steps:
 
-      # Step-1 - Checkout the repository.
+      # Step-1 — Checkout the repository
       - name: Checkout Repository
 
         # Use actions/checkout GitHub Action to clone the repository into the runner workspace (GITHUB_WORKSPACE).
         uses: actions/checkout@v7
 
-      # Step-2 - Check for Java source files.
+      # Step-2 — Check for Java source files
       - name: Check For Java Source Files
         id: check-java
 
@@ -62,14 +62,14 @@ jobs:
         # CodeQL init/build/analyze steps when there's nothing to scan yet.
         run: |
           if [ -d src ] && find src -name "*.java" -type f | grep -q .; then
-            echo "has_java_code=true" >> $GITHUB_OUTPUT
-            echo "🟢 Java source code found. Proceeding with the next step (Setup JDK 21)."
+            echo "has_java_code=true" >> "$GITHUB_OUTPUT"
+            echo "✓ Java source code found. Proceeding with the next step (Setup JDK 21)."
           else
-            echo "has_java_code=false" >> $GITHUB_OUTPUT
-            echo "🔴 No Java source code found. Skipping subsequent steps."
-          fi        
+            echo "has_java_code=false" >> "$GITHUB_OUTPUT"
+            echo "✗ No Java source code found. Skipping subsequent steps."
+          fi
 
-      # Step-3 - Setup JDK.
+      # Step-3 — Setup JDK
       - name: Setup JDK 21
         if: steps.check-java.outputs.has_java_code == 'true'
 
@@ -82,7 +82,7 @@ jobs:
           # Cache the maven dependencies (from the ~/.m2/repository directory) in the runner.
           cache: maven
 
-      # Step-4 - Initialize CodeQL.
+      # Step-4 — Initialize CodeQL
       - name: Initialize CodeQL
         if: steps.check-java.outputs.has_java_code == 'true'
 
@@ -96,14 +96,14 @@ jobs:
           # Explicitly declares that we build ourselves (see the build step below) — CodeQL does not build the code.
           build-mode: manual
 
-      # Step-5 - Build code - skip tests.
+      # Step-5 — Build code — skip tests
       - name: Build Code For CodeQL Analysis
         if: steps.check-java.outputs.has_java_code == 'true'
 
         # Compiles the code so CodeQL has bytecode to analyze. Tests are skipped.
         run: mvn compile -DskipTests
 
-      # Step-6 - Perform CodeQL analysis.
+      # Step-6 — Perform CodeQL analysis
       - name: Perform CodeQL Analysis
         if: steps.check-java.outputs.has_java_code == 'true'
 
