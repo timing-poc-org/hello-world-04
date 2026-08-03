@@ -2,9 +2,6 @@
 
 # ⏱️ hello-world-04
 
-**A focused, light weight, minimal-external-dependency Java library for measuring method execution time for deliberate
-performance investigations *and* permanent production logging.**
-
 ![Java](https://img.shields.io/badge/Java-21%2B-lightgrey?style=social)
 ![Dependencies](https://img.shields.io/badge/dependencies-SLF4J_only-lightgrey?style=social)
 ![Status](https://img.shields.io/badge/status-Active_development-lightgrey?style=social)

@@ -1,13 +1,13 @@
 # Checks that every PR title follows the Conventional Commits format with an allowed type prefix.
 
 # Each PR title is verified against a list of allowed semantic commit types (feat, fix, chore, etc.). This improves
-# readability, enforces consistent formatting, keeps the commit history clean and helps with release automation.
+# readability, enforces consistent formatting, keeps the commit history clean, and helps with release automation.
 
 # Note: This job should be added as a required check under "Require status checks to pass" in the branch protection
 # rule for main, preventing PR merges with titles that don't follow Conventional Commits.
 # This enforces a clean, readable commit history on `main`, since squash merge uses the PR title as the commit message.
 
-# Workflow name — user defined - can be any descriptive name.
+# Workflow name — user defined — can be any descriptive name
 name: PR Title Check
 
 # Runs on every PR.
@@ -17,13 +17,13 @@ on:
 
 jobs:
 
-  # Job ID - user defined — can be any descriptive name.
+  # Job ID — user defined — can be any descriptive name
   validate-pr-title:
     name: Validate PR Title
     runs-on: ubuntu-latest
     steps:
 
-      # Step-1 - Validate the PR title against allowed semantic commit types.
+      # Step-1 — Validate the PR title against allowed semantic commit types
       - name: Validate PR Title Against Conventional Commits
 
         # SonarQube will flag the below action as a security risk and fail the analysis.
@@ -41,13 +41,13 @@ jobs:
 
           # Allowed Conventional Commits types for PR title validation.
           types: |
+            build
+            chore
+            ci
+            docs
             feat
             fix
-            chore
-            docs
-            test
-            refactor
             perf
-            ci
-            build
+            refactor
             revert
+            test
